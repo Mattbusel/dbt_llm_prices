@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.2.0] - 2026-12-14
+
+- Macro `tensorust_live_prices(api_key=none)`: the current LLM API price table read over HTTPS at build time,
+  one row per model, USD per 1M tokens. Public table without a key; the live hourly llm-prices Pro table with one.
+- Macro `tensorust_screen(relation, name_column, country_column=none, api_key=...)`: screens every distinct
+  business name in a model against US restricted-party lists (DoD 1260H, Section 889, FCC Covered List, UFLPA,
+  BIOSECURE, OFAC SDN and Consolidated) and the companies they own or control; one row per name with
+  `decision` (hit, review or clear) and `reasons`. Needs a Restricted Parties key.
+- Both run on DuckDB and MotherDuck (httpfs); other adapters get a clear compile error.
+
 ## [0.1.0] - 2026-11-15
 
 First release.

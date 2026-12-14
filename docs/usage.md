@@ -142,3 +142,21 @@ python scripts/build_seeds.py --tag v1.3.0
 ```
 
 New prices ship as a new package release.
+
+
+## Live prices and restricted-party screening (DuckDB, MotherDuck)
+
+```sql
+-- models/llm_prices_live.sql: the current price table (public without a key, hourly Pro table with one)
+{{ llm_prices.tensorust_live_prices(api_key=env_var('TENSORUST_PRICES_API_KEY', '')) }}
+```
+
+```sql
+-- models/vendors_screened.sql: one row per vendor name with decision (hit, review, clear) and reasons
+{{ llm_prices.tensorust_screen(ref('stg_vendors'), 'vendor_name', 'country_code',
+                                api_key=env_var('TENSORUST_FEED_API_KEY')) }}
+```
+
+Screening needs a Restricted Parties key: https://tensorust.com/restricted-parties?channel=dbt.
+Prices Pro: https://prices.tensorust.com/checkout?plan=pro&interval=month&channel=dbt.
+The key is part of the request URL, so it appears in compiled SQL under `target/`; keep that directory private.
